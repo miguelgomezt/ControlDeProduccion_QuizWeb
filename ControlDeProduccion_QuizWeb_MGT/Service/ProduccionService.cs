@@ -55,8 +55,6 @@ namespace ControlDeProduccion_QuizWeb_MGT.Service
             ProduccionExistente.isActive = 0;
             return ProduccionExistente; 
         }
-
-        //Mirar si es defectuosa
         public bool ChangeStatus(Guid id)
         {
             var defectuosa = GetById(id);
@@ -64,15 +62,11 @@ namespace ControlDeProduccion_QuizWeb_MGT.Service
                 return false;
             defectuosa.isDefectuosa = defectuosa.isDefectuosa == 1 ? 0 : 1;
             return true; 
-        }
-
-        // Mirar el total de defectos 
+        } 
         public Produccion id(Guid id)
         {
-            var totalDefectos = 0;
-            totalDefectos = _produccion.FirstOrDefault(r => r.isDefectuosa == 1);
-            totalDefectos.Add(Produccion);
-
+            var totalDefectos = _produccion.FirstOrDefault(r => r.isDefectuosa == 1);
+            totalDefectos.Add(Produccion); 
             return totalDefectos; 
 
         }

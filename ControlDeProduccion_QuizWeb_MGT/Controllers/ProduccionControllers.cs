@@ -71,5 +71,13 @@ namespace ControlDeProduccion_QuizWeb_MGT.Controllers
             }
         }
 
+        [HttpPatch("{id}/ChangeStatus")]
+        public IActionResult ChangeStatus(Guid id)
+        {
+            return _service.ChangeStatus(id) ? Ok("Se cambio el estado de la produccion") : NotFound(); 
+        }
+
     }
 }
+
+
